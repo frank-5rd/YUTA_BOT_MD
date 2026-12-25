@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=200&section=header&text=YUTA%20BOT&fontSize=60&animation=fadeIn" width="100%"/>
 
-<img src="web/assets/logo.jpg" width="180"/>
+<img src="web/assets/logo.jpg" width="400"/>
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=26&color=F75C7E&center=true&vCenter=true&width=500&lines=Welcome+to+YUTA+BOT;WhatsApp+AI+Assistant;Made+by+Frank" alt="YUTA BOT"/>
 
