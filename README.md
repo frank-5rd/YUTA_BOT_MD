@@ -14,7 +14,8 @@
 ## 🚀 التشغيل من Termux
 
 ```bash
-pkg install git nodejs
+pkg update && pkg install git nodejs ffmpeg
+cd ~
 git clone https://github.com/frank-5rd/YUTA_BOT_MD
 cd YUTA_BOT_MD
 npm install
