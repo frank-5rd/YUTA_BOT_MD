@@ -4,3 +4,15 @@ node_modules/
 session*/
 auth*/
 *creds*.json
+
+.trashed-*
+/YUTA_BOT_MD/
+
+.trashed-*
+/YUTA_BOT_MD/
+
+.trashed-*
+/YUTA_BOT_MD/
+
+.trashed-*
+/YUTA_BOT_MD/
