@@ -1,0 +1,21 @@
+{
+  "_note": "بيانات الموقع. عدّلها واحفظ (تُقرأ تلقائياً كل 30 ثانية بدون إعادة تشغيل). أي رابط فارغ لا يظهر في الموقع.",
+  "name": "YUTA BOT",
+  "tagline": { "ar": "بوت واتساب يتكلم لغتك — عربي وإسباني في بوت واحد", "es": "Un bot de WhatsApp que habla tu idioma — árabe y español en uno" },
+  "developer": {
+    "name": "Riyad",
+    "handle": "By-Riyad",
+    "role": { "ar": "مطوّر ومالك البوت", "es": "Desarrollador y propietario del bot" },
+    "bio": { "ar": "مطوّر بوتات واتساب. يعمل على جعل البوت أسرع وأذكى وأسهل للجميع، بالعربية والإسبانية.", "es": "Desarrollador de bots de WhatsApp. Trabaja para que el bot sea más rápido, inteligente y fácil para todos, en árabe y español." },
+    "whatsapp": "962772137569"
+  },
+  "links": {
+    "channel": "",
+    "group": "",
+    "telegram": "",
+    "instagram": "",
+    "youtube": "",
+    "github": ""
+  },
+  "support": { "whatsapp": "962772137569" }
+}

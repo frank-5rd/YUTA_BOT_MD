@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07040f">
+<title>YUTA BOT | يوتا بوت</title>
+<meta name="description" content="YUTA BOT — بوت واتساب بالعربية والإسبانية. نصّب بوتك الخاص في دقيقة وتحكم به من لوحة خاصة.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06030d;--s1:rgba(255,255,255,.04);--s2:rgba(255,255,255,.07);--line:rgba(167,139,250,.16);--line2:rgba(167,139,250,.34);--text:#f4f1ff;--muted:#a59dc8;
+--v1:#8b5cf6;--v2:#c026d3;--cy:#22d3ee;--ok:#34d399;--bad:#fb7185;--grad:linear-gradient(135deg,#8b5cf6,#c026d3 55%,#22d3ee);--r:20px;--side:276px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Cairo,Inter,"Segoe UI",Tahoma,system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.7;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 520px at 100% -8%,rgba(139,92,246,.30),transparent 60%),radial-gradient(700px 500px at 0% 55%,rgba(192,38,211,.14),transparent 60%),radial-gradient(600px 420px at 70% 110%,rgba(34,211,238,.12),transparent 60%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(rgba(167,139,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 75%)}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font-family:inherit}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(167,139,250,.25);border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ───────── الشريط الجانبي ───────── */
+.side{position:fixed;inset-block:0;inset-inline-start:0;width:var(--side);z-index:60;display:flex;flex-direction:column;gap:18px;padding:22px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(14,8,32,.92),rgba(8,4,18,.96));backdrop-filter:blur(22px);border-inline-end:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px}
+.brand img{width:46px;height:46px;border-radius:14px;object-fit:cover;box-shadow:0 0 26px rgba(139,92,246,.6),0 0 0 1px var(--line2)}
+.brand b{display:block;font-size:19px;font-weight:800;letter-spacing:.4px;line-height:1.2}.brand small{color:var(--muted);font-size:12px}
+.status{display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--line);background:var(--s1);border-radius:14px;font-size:13.5px}
+.status em{margin-inline-start:auto;font-style:normal;color:var(--cy);font-weight:700;direction:ltr}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite;flex:none}.dot.off{background:var(--bad);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#nav{display:flex;flex-direction:column;gap:4px;overflow-y:auto;flex:1;margin:0 -4px;padding:0 4px}
+#nav a{position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:14px;color:var(--muted);font-weight:600;font-size:15px;transition:.2s;cursor:pointer}
+#nav a:hover{color:#fff;background:var(--s1)}
+#nav a.on{color:#fff;background:linear-gradient(90deg,rgba(139,92,246,.28),rgba(139,92,246,.06));box-shadow:inset 0 0 0 1px var(--line2)}
+#nav a.on:before{content:"";position:absolute;inset-inline-start:-16px;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--grad)}
+[dir=rtl] #nav a.on:before{border-radius:4px 0 0 4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px}
+.seg button{border:0;background:none;color:var(--muted);padding:9px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.seg button.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(139,92,246,.4)}
+.side-foot{display:grid;gap:10px;text-align:center}.side-foot small{color:var(--muted);font-size:12px}
+.fab{display:none;position:fixed;z-index:70;inset-block-end:18px;inset-inline-end:18px;width:54px;height:54px;border-radius:18px;border:1px solid var(--line2);background:var(--grad);color:#fff;cursor:pointer;box-shadow:0 12px 34px rgba(139,92,246,.55);place-items:center}
+.fab svg{width:24px;height:24px}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(3,1,8,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s}
+@media(max-width:940px){
+ .side{transform:translateX(-105%);box-shadow:0 0 60px rgba(0,0,0,.7)}[dir=rtl] .side{transform:translateX(105%)}
+ body.open .side{transform:none}body.open .scrim{opacity:1;pointer-events:auto}.fab{display:grid}
+}
+
+/* ───────── المحتوى ───────── */
+.main{margin-inline-start:var(--side);min-height:100vh;padding:34px clamp(18px,4vw,48px) 90px}
+@media(max-width:940px){.main{margin-inline-start:0;padding-top:26px}}
+.page{display:none;max-width:1060px;margin:0 auto}.page.on{display:block;animation:enter .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+.ph{margin-bottom:26px}.ph .eb{display:inline-flex;align-items:center;gap:8px;color:var(--cy);font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.ph h2{margin:6px 0 6px;font-size:clamp(28px,4.4vw,40px);font-weight:800;line-height:1.25}.ph p{margin:0;color:var(--muted);max-width:640px;font-size:16.5px}
+.tile{position:relative;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:border-color .25s,transform .25s,background .25s}
+.tile.hov:hover{border-color:var(--line2);transform:translateY(-3px);background:linear-gradient(180deg,rgba(139,92,246,.12),var(--s1))}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}
+@media(max-width:900px){.c8,.c6,.c4{grid-column:span 12}.c3{grid-column:span 6}}
+.tile h3{margin:0 0 6px;font-size:18px}.tile p{margin:0;color:var(--muted);font-size:15px}
+.ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:14px;background:var(--grad);box-shadow:0 10px 26px rgba(139,92,246,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 26px;font-weight:700;font-size:16px;color:#fff;cursor:pointer;background:var(--grad);box-shadow:0 14px 38px rgba(139,92,246,.42);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(139,92,246,.58)}.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.ghost{background:var(--s1);border:1px solid var(--line2);box-shadow:none}.btn.red{background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:none}.btn.block{width:100%}
+/* بطل الصفحة الرئيسية */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;overflow:hidden;padding:clamp(24px,4vw,44px)}
+.hero:before{content:"";position:absolute;inset:-40% -20% auto auto;width:70%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(139,92,246,.35),transparent);pointer-events:none}
+.tag{display:inline-flex;gap:9px;align-items:center;font-size:13px;color:var(--cy);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);padding:5px 14px;border-radius:99px;font-weight:600}
+h1{font-size:clamp(34px,5.6vw,56px);line-height:1.18;margin:16px 0 12px;font-weight:800}.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(16px,2vw,18.5px);max-width:520px;margin:0}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.art{position:relative;aspect-ratio:1;max-width:340px;width:100%;margin:auto}
+.art:before{content:"";position:absolute;inset:-6%;border-radius:50%;background:var(--grad);filter:blur(56px);opacity:.5;animation:float 7s ease-in-out infinite}
+.art img{position:relative;border-radius:32px;border:1px solid var(--line2);box-shadow:0 30px 70px rgba(0,0,0,.6);aspect-ratio:1;object-fit:cover;width:100%;animation:float 7s ease-in-out infinite}
+.chip{position:absolute;z-index:2;background:rgba(10,6,24,.88);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:14px;padding:7px 13px;font-size:13px;font-weight:700;animation:float 6s ease-in-out infinite;white-space:nowrap}
+.chip.a{top:8%;inset-inline-start:-8%}.chip.b{bottom:10%;inset-inline-end:-8%;animation-delay:-3s}.chip b{color:var(--cy);direction:ltr;unicode-bidi:isolate}
+@keyframes float{50%{transform:translateY(-11px)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center}.lead{margin-inline:auto}.cta{justify-content:center}.chip.a{inset-inline-start:0}.chip.b{inset-inline-end:0}}
+.stat{text-align:center;padding:20px 14px}.stat b{display:block;font-size:32px;font-weight:800;line-height:1.2}.stat span{color:var(--muted);font-size:13.5px}
+/* محادثتا العرض */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.demo{grid-template-columns:1fr}}
+.phone{background:#0a0813;border:1px solid var(--line);border-radius:24px;padding:16px;min-height:260px}.phone h4{margin:0 0 12px;font-size:14.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.bub{max-width:90%;padding:9px 13px;border-radius:14px;font-size:14.5px;margin-bottom:9px;white-space:pre-line;animation:pop .5s both}
+.bub.me{background:#3a2a78;margin-inline-start:auto;border-end-end-radius:4px}.bub.bot{background:#1a1530;border:1px solid var(--line);border-end-start-radius:4px}
+.phone .ar{direction:rtl;text-align:right}.phone .es{direction:ltr;text-align:left}.phone .ar .me{margin-inline-start:0;margin-inline-end:auto}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+/* الأوامر */
+.cmdlayout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.cats{position:sticky;top:24px;display:flex;flex-direction:column;gap:4px;padding:10px}
+.cat{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--muted);padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14.5px;font-weight:600;text-align:start;transition:.2s}
+.cat span.n{margin-inline-start:auto;font-size:12px;background:var(--s2);padding:1px 8px;border-radius:99px}
+.cat:hover{color:#fff;background:var(--s1)}.cat.on{color:#fff;background:rgba(139,92,246,.22);box-shadow:inset 0 0 0 1px var(--line2)}
+.search{display:block;width:100%;background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:14px;padding:13px 18px;color:var(--text);font:inherit;font-size:16px;margin-bottom:14px}.search:focus{outline:0;border-color:var(--v1);box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.cmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px}
+.cmd{display:flex;flex-direction:column;gap:2px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;transition:.2s;text-align:start;color:var(--text)}
+.cmd:hover{border-color:var(--cy);transform:translateY(-2px)}.cmd b{font-size:16px}.cmd small{color:var(--cy);direction:ltr;text-align:start;unicode-bidi:isolate;min-height:1.4em}.cmd.copied{border-color:var(--ok);background:rgba(52,211,153,.12)}
+@media(max-width:820px){.cmdlayout{grid-template-columns:1fr}.cats{position:static;flex-direction:row;overflow-x:auto;padding:8px}.cat{white-space:nowrap}}
+/* نماذج */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}
+input.f{width:100%;background:rgba(0,0,0,.38);border:1.5px solid var(--line);border-radius:14px;color:var(--text);font:inherit;font-size:19px;padding:15px;direction:ltr;letter-spacing:1.5px;margin-bottom:12px}input.f:focus{outline:0;border-color:var(--v1);box-shadow:0 0 0 4px rgba(139,92,246,.2)}
+.code{font-size:36px;font-weight:800;letter-spacing:6px;direction:ltr;text-align:center;border:1.5px dashed var(--v1);border-radius:16px;padding:18px;margin:14px 0;user-select:all;text-shadow:0 0 24px rgba(139,92,246,.8)}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35)}.note.ok{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.4)}.note.bad{background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.4)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;position:relative}
+.steps li{counter-increment:s;position:relative;display:flex;gap:14px;align-items:flex-start;padding-bottom:22px;color:var(--text);font-size:15px}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:14px;z-index:1;box-shadow:0 6px 16px rgba(139,92,246,.45)}
+.steps li:after{content:"";position:absolute;inset-inline-start:16px;top:36px;bottom:2px;width:2px;background:linear-gradient(var(--line2),transparent)}.steps li:last-child:after{display:none}
+.steps li span{padding-top:5px}
+.hide{display:none!important}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row small{display:block;color:var(--muted);font-size:12.5px}
+.sw{position:relative;width:48px;height:28px;flex:none}.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}.sw i{position:absolute;inset:0;background:#2b2450;border-radius:99px;transition:.2s}.sw i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+i{background:var(--ok)}.sw input:checked+i:after{inset-inline-start:23px}
+select{background:rgba(0,0,0,.4);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}
+.tabs{display:flex;gap:6px;padding:5px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;margin:16px 0;width:fit-content;max-width:100%;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--muted);padding:9px 18px;border-radius:10px;font-weight:700;cursor:pointer;white-space:nowrap}.tabs button.on{background:rgba(139,92,246,.3);color:#fff}
+.gbox{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-bottom:12px}.gbox>b{display:block;padding:10px 0 2px}
+/* المطور */
+.dev{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}.dev img{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid var(--v1);box-shadow:0 0 50px rgba(139,92,246,.5)}
+.dev h3{margin:0;font-size:28px}.dev .role{color:var(--cy);font-weight:700;margin-bottom:8px}.dev p{color:var(--muted);margin:0 0 16px}
+@media(max-width:620px){.dev{grid-template-columns:1fr;text-align:center}.dev img{margin:auto}}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lnk{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;background:var(--s1);border:1px solid var(--line);font-weight:700;transition:.2s}.lnk:hover{border-color:var(--v1);background:rgba(139,92,246,.15);transform:translateY(-2px)}.lnk .em{font-size:22px}.lnk i{margin-inline-start:auto;color:var(--muted);font-style:normal}
+details{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}details[open]{border-color:var(--line2)}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--cy);font-size:22px;line-height:1}details[open] summary:after{content:"–"}details p{color:var(--muted);margin:10px 0 0}
+/* التنصيب */
+.inst{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;align-items:start}@media(max-width:900px){.inst{grid-template-columns:1fr}}
+.stepper{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stepper li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;font-weight:700;text-align:center}
+.stepper li b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);font-size:14px;transition:.3s;z-index:1}
+.stepper li:not(:last-child):after{content:"";position:absolute;top:19px;inset-inline-start:calc(50% + 24px);width:calc(100% - 48px);height:2px;background:var(--line);transition:.3s}
+.stepper li.on{color:#fff}.stepper li.on b{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(139,92,246,.5)}
+.stepper li.done b{background:rgba(52,211,153,.18);border-color:var(--ok);color:var(--ok)}.stepper li.done:after{background:var(--ok)}
+.lbl{display:block;margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.sel{width:100%;margin-bottom:16px;padding:13px 14px;font-size:16px;border-radius:14px;background:rgba(0,0,0,.38);border:1.5px solid var(--line);color:var(--text)}.sel:focus{outline:0;border-color:var(--v1)}
+.phone-row{display:flex;gap:10px;align-items:stretch;direction:ltr;margin-bottom:8px}.phone-row input.f{margin:0;flex:1;min-width:0}
+.dial{display:grid;place-items:center;padding:0 18px;border-radius:14px;background:var(--s2);border:1.5px solid var(--line);font-weight:800;font-size:18px;color:var(--cy);min-width:72px}
+.hint{display:block;color:var(--muted);font-size:13px;margin-bottom:18px}
+.wh{margin:0 0 4px;font-size:20px;text-align:center}
+.code-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}.code-actions .btn{padding:10px 18px;font-size:14.5px}
+.timer{color:var(--muted);font-size:14px}.timer b{color:#fff;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block;min-width:2.8em}
+.how{margin:18px 0;padding:0;list-style:none;counter-reset:h;display:grid;gap:10px}
+.how li{counter-increment:h;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--text)}
+.how li:before{content:counter(h);flex:none;width:26px;height:26px;border-radius:8px;background:rgba(139,92,246,.25);border:1px solid var(--line2);display:grid;place-items:center;font-weight:800;font-size:13px}
+.wait{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.28);color:var(--cy);font-size:14.5px;font-weight:600}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(34,211,238,.25);border-top-color:var(--cy);animation:spin .9s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
+.done{text-align:center}.done .big{font-size:58px;line-height:1.1;animation:pop .6s both}.done p{color:var(--muted);margin:6px 0 16px}
+.cmdpair{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}.cmdpair code{direction:ltr;font-size:20px;font-weight:800;padding:10px 20px;border-radius:14px;background:rgba(0,0,0,.4);border:1.5px solid var(--line2);color:var(--cy)}
+.perks{overflow:hidden;padding:0}.perks img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 20%;border-bottom:1px solid var(--line)}
+.perks h3{margin:18px 22px 10px}.perks ul{list-style:none;margin:0;padding:0 22px;display:grid;gap:10px}
+.perks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}.perks li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(52,211,153,.18);color:var(--ok);font-weight:800;font-size:12px;margin-top:2px}
+.perks .safe{margin:16px 22px 22px;padding:12px 14px;border-radius:12px;background:rgba(139,92,246,.1);border:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button class="fab" id="fab" aria-label="menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="scrim" id="scrim"></div>
+
+<aside class="side" id="side">
+  <a class="brand" href="#/home"><img src="assets/logo.jpg" alt="" width="46" height="46"><div><b>YUTA BOT</b><small id="sideTag"></small></div></a>
+  <div class="status"><i class="dot" id="dot"></i><span id="onl"></span><em id="st_bots_s">–</em></div>
+  <nav id="nav"></nav>
+  <div class="side-foot"><div class="seg" id="seg"><button data-l="ar">العربية</button><button data-l="es">Español</button></div><small id="foot"></small></div>
+</aside>
+
+<main class="main">
+<section class="page" id="page-home">
+  <div class="bento">
+    <div class="tile hero c12">
+      <div>
+        <span class="tag"><i class="dot" id="dot2"></i><span id="onl2"></span></span>
+        <h1><span class="grad" data-t="h1a"></span><br><span data-t="h1b"></span></h1>
+        <p class="lead" id="tagline"></p>
+        <div class="cta"><a class="btn" href="#/install" data-t="c_install"></a><a class="btn ghost" href="#/commands" data-t="c_cmds"></a></div>
+      </div>
+      <div class="art"><img src="assets/logo.jpg" alt="YUTA BOT" width="340" height="340" fetchpriority="high"><div class="chip a"><b>.اوامر</b> → العربية</div><div class="chip b"><b>.menu</b> → Español</div></div>
+    </div>
+    <div class="tile stat c3"><b id="st_cmds">–</b><span data-t="s_cmds"></span></div>
+    <div class="tile stat c3"><b>2</b><span data-t="s_langs"></span></div>
+    <div class="tile stat c3"><b id="st_bots">–</b><span data-t="s_bots"></span></div>
+    <div class="tile stat c3"><b>24/7</b><span data-t="s_up"></span></div>
+  </div>
+  <div class="ph" style="margin-top:42px"><span class="eb" data-t="n_about"></span><h2 data-t="a_title"></h2><p data-t="a_lead"></p></div>
+  <div class="bento" id="features"></div>
+</section>
+
+<section class="page" id="page-lang">
+  <div class="ph"><span class="eb" data-t="n_lang"></span><h2 data-t="l_title"></h2><p data-t="l_lead"></p></div>
+  <div class="demo"><div class="phone"><h4>🇸🇦 العربية</h4><div class="ar" id="demoAr"></div></div><div class="phone"><h4>🇪🇸 Español</h4><div class="es" id="demoEs"></div></div></div>
+</section>
+
+<section class="page" id="page-commands">
+  <div class="ph"><span class="eb" data-t="n_cmds"></span><h2 data-t="m_title"></h2><p data-t="m_lead"></p></div>
+  <div class="cmdlayout"><div class="tile cats" id="cats"></div><div><input class="search" id="q" type="search" data-ph="m_search" autocomplete="off"><div class="cmds" id="cmds"></div></div></div>
+</section>
+
+<section class="page" id="page-install">
+  <div class="ph"><span class="eb" data-t="n_install"></span><h2 data-t="i_title"></h2><p data-t="i_lead"></p></div>
+  <div class="inst">
+    <div class="tile wiz">
+      <ol class="stepper" id="stepper"><li data-s="1"><b>1</b><span data-t="st1"></span></li><li data-s="2"><b>2</b><span data-t="st2"></span></li><li data-s="3"><b>3</b><span data-t="st3"></span></li></ol>
+      <div id="w1">
+        <label class="lbl" for="cc" data-t="country"></label>
+        <select class="sel" id="cc"></select>
+        <label class="lbl" for="num" data-t="phone"></label>
+        <div class="phone-row"><span class="dial" id="dial">+</span><input class="f" id="num" inputmode="numeric" autocomplete="tel-national" data-ph="phone_ph"></div>
+        <small class="hint" data-t="phone_hint"></small>
+        <button class="btn block" id="pairBtn" data-t="i_btn"></button>
+      </div>
+      <div id="w2" class="hide">
+        <h3 class="wh" data-t="code_title"></h3>
+        <div class="code" id="pairCode"></div>
+        <div class="code-actions"><button class="btn ghost" id="copyBtn" data-t="code_copy"></button><span class="timer"><span data-t="code_left"></span> <b id="timer">3:00</b></span></div>
+        <ol class="how" id="how"></ol>
+        <div class="wait"><i class="spin"></i><span data-t="waiting"></span></div>
+      </div>
+      <div id="w3" class="hide done">
+        <div class="big">🎉</div><h3 class="wh" data-t="ok_title"></h3><p data-t="ok_desc"></p>
+        <div class="cmdpair"><code>.اوامر</code><code>.menu</code></div>
+        <div class="cta" style="justify-content:center"><a class="btn" href="#/commands" data-t="ok_next"></a><a class="btn ghost" href="#/panel" data-t="ok_panel"></a></div>
+      </div>
+      <div id="pairMsg" class="note hide"></div>
+      <button class="btn ghost block hide" id="retryBtn" style="margin-top:12px" data-t="retry"></button>
+    </div>
+    <aside class="tile perks"><img src="assets/hero2.jpg" alt="" loading="lazy"><h3 data-t="perk_t"></h3><ul id="perks"></ul><p class="safe" data-t="safe"></p></aside>
+  </div>
+</section>
+
+<section class="page" id="page-panel">
+  <div class="ph"><span class="eb" data-t="n_panel"></span><h2 data-t="p_title"></h2><p data-t="p_lead"></p></div>
+  <div id="login" class="tile" style="max-width:480px"><input class="f" id="pnum" inputmode="numeric" placeholder="201012345678" autocomplete="off"><input class="f" id="pcode" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"><button class="btn block" id="loginBtn" data-t="p_btn"></button><div id="loginMsg" class="note hide"></div></div>
+  <div id="dash" class="hide"></div>
+</section>
+
+<section class="page" id="page-dev">
+  <div class="ph"><span class="eb" data-t="n_dev"></span><h2 data-t="d_title"></h2></div>
+  <div class="tile dev" id="devCard"></div>
+  <div class="ph" style="margin-top:34px"><h2 style="font-size:26px" data-t="ch_title"></h2><p data-t="ch_lead"></p></div>
+  <div class="links" id="chan"></div>
+</section>
+
+<section class="page" id="page-faq">
+  <div class="ph"><span class="eb" data-t="n_faq"></span><h2 data-t="f_title"></h2></div><div id="faqList"></div>
+</section>
+</main>
+<script>
+(function(){
+var T={
+ar:{
+n_home:'الرئيسية',n_about:'عن البوت',n_install:'التنصيب',n_cmds:'الأوامر',n_lang:'اللغتان',n_panel:'لوحة التحكم',n_dev:'المطور',n_faq:'أسئلة شائعة',
+side_tag:'بوت واتساب · عربي وإسباني',online:'البوت متصل',offline:'غير متصل',foot:'© YUTA BOT-MD · صُنع بـ 💜 بواسطة ',
+h1a:'يوتا بوت',h1b:'بوت واحد، لغتان.',c_install:'نصّب بوتك الآن',c_cmds:'استعرض الأوامر',s_cmds:'أمر',s_langs:'لغتان',s_bots:'بوت يعمل الآن',s_up:'يعمل دائماً',
+a_title:'كل ما تحتاجه في واتساب',a_lead:'ألعاب، تحميل، حماية للقروبات، ذكاء اصطناعي، ملصقات واقتصاد — في بوت واحد.',
+feats:[['🌍','لغتان بلا إعداد','عربي وإسباني في بوت واحد؛ لغة الرد = لغة الأمر.'],['⚡','تنصيب في دقيقة','اربط رقمك بكود واحد وشغّل بوتك الخاص مجاناً.'],['🛡️','حماية القروبات','مضاد روابط وسب وحالات وملصقات وغيرها.'],['📥','تحميل سريع','يوتيوب، تيك توك، انستا، فيسبوك، سبوتيفاي وميديافاير.'],['🎮','ألعاب واقتصاد','ألعاب جماعية ومستويات وماس وأرباح ومتجر.'],['🤖','ذكاء اصطناعي','أسئلة، ترجمة، تحليل صور، رسم وملصقات.']],
+l_title:'يتكلم بلغتك تلقائياً',l_lead:'لا إعدادات. اكتب الأمر بلغتك فيرد البوت بنفس اللغة: القوائم والأزرار والرسائل كلها.',
+demo:[['me','.اوامر'],['bot','📂 الأقسام الرئيسية\n👑 قسم المطور\n🎮 قسم الألعاب\n📥 قسم التحميل'],['me','.شغل ليل الغربة'],['bot','🎵 جارٍ التحميل…']],
+m_title:'دليل الأوامر',m_lead:'اضغط على أي أمر لنسخه. كل أمر عربي له اسم إسباني.',m_search:'ابحث عن أمر…',all:'الكل',none:'لا توجد نتائج',copied:'تم النسخ ✓',
+sec:{dev:'المطور',groups:'القروبات',games:'الألعاب',tools:'الأدوات',downloads:'التحميل',search:'البحث',ai:'الذكاء الاصطناعي',images:'الصور',economy:'الاقتصاد',audio:'الصوتيات',protect:'المضادات',info:'المعلومات'},
+i_title:'نصّب بوتك الخاص',i_lead:'مجاناً وخلال دقيقة. يعمل على رقمك أنت، ويمكنك فصله متى شئت.',
+st1:'رقمك',st2:'الربط',st3:'جاهز',
+country:'الدولة',phone:'رقم الهاتف',phone_ph:'1012345678',phone_hint:'اكتب رقمك بدون كود الدولة وبدون صفر البداية.',i_btn:'احصل على كود الربط',i_wait_btn:'جارٍ التوليد…',
+code_title:'كود الربط الخاص بك',code_copy:'نسخ الكود',code_copied:'تم النسخ ✓',code_left:'ينتهي خلال',
+how:['افتح واتساب على الهاتف الذي فيه هذا الرقم','اذهب إلى الإعدادات ← الأجهزة المرتبطة ← ربط جهاز','اختر «الربط برقم الهاتف بدلاً من ذلك»','اكتب الكود الظاهر أعلاه'],
+waiting:'بانتظار إدخال الكود في واتساب…',
+ok_title:'تم التنصيب بنجاح! 🎉',ok_desc:'بوتك يعمل الآن على رقمك. افتح أي محادثة واكتب أحد الأمرين:',ok_next:'جرّب الأوامر',ok_panel:'افتح لوحة التحكم',
+expired:'انتهت صلاحية الكود. أنشئ كوداً جديداً.',retry:'محاولة جديدة',
+e_bad:'رقم غير صالح. تأكد من الدولة والرقم.',e_rate:'محاولات كثيرة. انتظر بضع دقائق ثم حاول مجدداً.',e_busy:'السيرفر مشغول حالياً، حاول بعد قليل.',e_net:'تعذّر الاتصال بالبوت الآن. حاول لاحقاً.',e_gen:'تعذّر توليد الكود. حاول مرة أخرى.',e_cfg:'الموقع غير مضبوط بعد (إعدادات Netlify).',
+perk_t:'ماذا تحصل عليه',perks:['بوت كامل بكل الأوامر ولغتيه','يعمل على رقمك الخاص ومن حسابك','لوحة تحكم لإعداداته وقروباتك','فصل فوري من واتساب في أي وقت'],safe:'🔒 لا نطلب أي كلمة سر. الربط يتم عبر كود واتساب الرسمي للأجهزة المرتبطة.',
+p_title:'لوحة التحكم',p_lead:'أرسل للبوت في الخاص .ربط (أو .vincular) ثم اكتب الرمز المؤقت هنا. بدون كلمة سر.',p_btn:'دخول',p_num:'رقم الهاتف مع كود الدولة',p_code:'الرمز (6 أرقام)',
+logout:'خروج',acct:'حسابك',tab_over:'نظرة عامة',tab_bot:'البوت',tab_groups:'القروبات',s_level:'المستوى',s_dia:'الماس',s_exp:'الخبرة',s_groups:'قروباتك',
+bot:'إعدادات البوت',nobot:'لا يوجد بوت مرتبط برقمك. نصّبه من صفحة التنصيب.',defl:'لغة الرسائل التلقائية',defl_note:'للرسائل التي لا تأتي من أمر (ترحيب، مضادات…). ردود الأوامر بلغة الأمر دائماً.',
+groups:'القروبات التي أنت مشرف فيها',nogroups:'لا توجد قروبات.',stop:'إيقاف بوتي',stopq:'متأكد؟ سيتوقف البوت حتى تعيد تنصيبه.',stopped:'تم الإيقاف',
+bad_code:'الرمز خاطئ أو منتهي',rate:'محاولات كثيرة، انتظر قليلاً',net:'تعذّر الاتصال، حاول لاحقاً',
+autoread:'قراءة تلقائية',antiCall:'مضاد المكالمات',antiPrivate:'مضاد الخاص',welcome:'الترحيب',antiLink:'مضاد الروابط',antiLink2:'مضاد الروابط 2',antiToxic:'مضاد السب',antiStatus:'مضاد الحالات',antiSticker:'مضاد الملصقات',modoadmin:'وضع المشرفين',game:'الألعاب',nsfw:'محتوى البالغين',autolevelup:'الترقية التلقائية',reaction:'التفاعل',detect:'كشف التغييرات',
+d_title:'المطوّر',ch_title:'القنوات والتواصل',ch_lead:'تابعنا لآخر التحديثات والدعم.',wa:'واتساب',ch:'القناة',gr:'القروب',tg:'تيليجرام',ig:'انستجرام',yt:'يوتيوب',gh:'جيت هوب',contact:'راسل المطور',nolinks:'ستُضاف الروابط قريباً.',
+f_title:'أسئلة شائعة',
+faq:[['هل هو مجاني؟','نعم، التنصيب والاستخدام مجانيان.'],['كيف أغيّر لغة البوت؟','لا حاجة: اكتب الأمر بالعربية للرد بالعربية، أو بالإسبانية للرد بالإسبانية (مثل .menu).'],['هل رقمي آمن؟','الربط يتم عبر كود واتساب الرسمي للأجهزة المرتبطة، ويمكنك فصل الجهاز في أي وقت من واتساب.'],['لا يظهر الكود أو لا يعمل؟','تأكد من اختيار الدولة الصحيحة وكتابة الرقم بدون صفر البداية، وانتظر دقيقتين قبل المحاولة مجدداً.'],['كيف أدخل لوحة التحكم؟','أرسل .ربط للبوت في الخاص واكتب الرمز المكوّن من 6 أرقام في صفحة لوحة التحكم.']]
+},
+es:{
+n_home:'Inicio',n_about:'El bot',n_install:'Instalar',n_cmds:'Comandos',n_lang:'Idiomas',n_panel:'Panel',n_dev:'Creador',n_faq:'Preguntas',
+side_tag:'Bot de WhatsApp · árabe y español',online:'Bot en línea',offline:'Sin conexión',foot:'© YUTA BOT-MD · Hecho con 💜 por ',
+h1a:'YUTA BOT',h1b:'Un bot, dos idiomas.',c_install:'Instala tu bot',c_cmds:'Ver comandos',s_cmds:'comandos',s_langs:'idiomas',s_bots:'bots activos',s_up:'siempre activo',
+a_title:'Todo lo que necesitas en WhatsApp',a_lead:'Juegos, descargas, protección de grupos, IA, stickers y economía — en un solo bot.',
+feats:[['🌍','Dos idiomas sin ajustes','Árabe y español en un solo bot; idioma de respuesta = idioma del comando.'],['⚡','Instalación en un minuto','Vincula tu número con un código y activa tu propio bot gratis.'],['🛡️','Protección de grupos','Anti-enlaces, groserías, estados, stickers y más.'],['📥','Descargas rápidas','YouTube, TikTok, Instagram, Facebook, Spotify y Mediafire.'],['🎮','Juegos y economía','Juegos grupales, niveles, diamantes, ganancias y tienda.'],['🤖','Inteligencia artificial','Preguntas, traducción, análisis de imágenes, dibujo y stickers.']],
+l_title:'Habla tu idioma automáticamente',l_lead:'Sin ajustes. Escribe el comando en tu idioma y el bot responde en el mismo: menús, botones y mensajes.',
+demo:[['me','.menu'],['bot','📂 Secciones principales\n👑 Sección del creador\n🎮 Sección de juegos\n📥 Sección de descargas'],['me','.reproducir despacito'],['bot','🎵 Descargando…']],
+m_title:'Guía de comandos',m_lead:'Toca un comando para copiarlo. Cada comando árabe tiene su nombre en español.',m_search:'Buscar comando…',all:'Todos',none:'Sin resultados',copied:'Copiado ✓',
+sec:{dev:'Creador',groups:'Grupos',games:'Juegos',tools:'Herramientas',downloads:'Descargas',search:'Búsqueda',ai:'Inteligencia artificial',images:'Imágenes',economy:'Economía',audio:'Audio',protect:'Protecciones',info:'Información'},
+i_title:'Instala tu propio bot',i_lead:'Gratis y en un minuto. Funciona en tu propio número y puedes desvincularlo cuando quieras.',
+st1:'Tu número',st2:'Vínculo',st3:'Listo',
+country:'País',phone:'Número de teléfono',phone_ph:'1012345678',phone_hint:'Escribe tu número sin el código de país y sin el cero inicial.',i_btn:'Obtener código',i_wait_btn:'Generando…',
+code_title:'Tu código de vinculación',code_copy:'Copiar código',code_copied:'Copiado ✓',code_left:'Caduca en',
+how:['Abre WhatsApp en el teléfono que tiene este número','Ve a Ajustes → Dispositivos vinculados → Vincular un dispositivo','Elige «Vincular con el número de teléfono»','Escribe el código que aparece arriba'],
+waiting:'Esperando que ingreses el código en WhatsApp…',
+ok_title:'¡Instalado con éxito! 🎉',ok_desc:'Tu bot ya funciona en tu número. Abre cualquier chat y escribe uno de estos comandos:',ok_next:'Probar comandos',ok_panel:'Abrir el panel',
+expired:'El código caducó. Genera uno nuevo.',retry:'Intentar de nuevo',
+e_bad:'Número no válido. Revisa el país y el número.',e_rate:'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.',e_busy:'El servidor está ocupado, inténtalo en un momento.',e_net:'No se pudo conectar con el bot ahora. Inténtalo luego.',e_gen:'No se pudo generar el código. Inténtalo otra vez.',e_cfg:'El sitio aún no está configurado (ajustes de Netlify).',
+perk_t:'Qué obtienes',perks:['Un bot completo con todos sus comandos e idiomas','Funciona en tu propio número y cuenta','Panel de control para sus ajustes y tus grupos','Desvinculación inmediata desde WhatsApp cuando quieras'],safe:'🔒 Nunca pedimos contraseñas. La vinculación usa el código oficial de WhatsApp para dispositivos vinculados.',
+p_title:'Panel de control',p_lead:'Envía al bot por privado .vincular (o .ربط) y escribe aquí el código temporal. Sin contraseña.',p_btn:'Entrar',p_num:'Número con código de país',p_code:'Código (6 dígitos)',
+logout:'Salir',acct:'Tu cuenta',tab_over:'Resumen',tab_bot:'Bot',tab_groups:'Grupos',s_level:'Nivel',s_dia:'Diamantes',s_exp:'Experiencia',s_groups:'Tus grupos',
+bot:'Ajustes del bot',nobot:'No hay un bot vinculado a tu número. Instálalo en la página Instalar.',defl:'Idioma de mensajes automáticos',defl_note:'Para mensajes que no vienen de un comando (bienvenida, anti-protecciones…). Las respuestas a comandos van siempre en el idioma del comando.',
+groups:'Grupos donde eres administrador',nogroups:'No hay grupos.',stop:'Detener mi bot',stopq:'¿Seguro? El bot se detendrá hasta que lo reinstales.',stopped:'Detenido',
+bad_code:'Código incorrecto o caducado',rate:'Demasiados intentos, espera un poco',net:'No se pudo conectar, inténtalo luego',
+autoread:'Lectura automática',antiCall:'Anti-llamadas',antiPrivate:'Anti-privado',welcome:'Bienvenida',antiLink:'Anti-enlaces',antiLink2:'Anti-enlaces 2',antiToxic:'Anti-groserías',antiStatus:'Anti-estados',antiSticker:'Anti-stickers',modoadmin:'Modo admins',game:'Juegos',nsfw:'Contenido adulto',autolevelup:'Subida de nivel automática',reaction:'Reacciones',detect:'Detección de cambios',
+d_title:'Creador',ch_title:'Canales y contacto',ch_lead:'Síguenos para novedades y soporte.',wa:'WhatsApp',ch:'Canal',gr:'Grupo',tg:'Telegram',ig:'Instagram',yt:'YouTube',gh:'GitHub',contact:'Escribir al creador',nolinks:'Los enlaces se añadirán pronto.',
+f_title:'Preguntas frecuentes',
+faq:[['¿Es gratis?','Sí, la instalación y el uso son gratuitos.'],['¿Cómo cambio el idioma del bot?','No hace falta: escribe el comando en árabe para respuestas en árabe, o en español para respuestas en español (como .menu).'],['¿Es seguro mi número?','La vinculación usa el código oficial de WhatsApp para dispositivos vinculados y puedes desconectar el dispositivo cuando quieras.'],['¿No aparece el código o no funciona?','Verifica que elegiste el país correcto y escribiste el número sin el cero inicial, y espera dos minutos antes de reintentar.'],['¿Cómo entro al panel?','Envía .vincular al bot por privado y escribe el código de 6 dígitos en la página Panel de control.']]
+}
+};
+var ICONS={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',terminal:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/>',image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/>',download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/>',sliders:'<path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 115 .5c0 1.6-2.5 2-2.5 3.6M12 17h.01"/>'};
+var PAGES=[['home','home','n_home'],['install','download','n_install'],['commands','terminal','n_cmds'],['lang','globe','n_lang'],['panel','sliders','n_panel'],['dev','user','n_dev'],['faq','help','n_faq']];
+var L=localStorage.getItem('lang')||(/^es/i.test(navigator.language)?'es':'ar'),$=function(i){return document.getElementById(i)},token=sessionStorage.getItem('tok')||'',SITE={developer:{name:'Riyad',handle:'By-Riyad',role:{ar:'مطوّر ومالك البوت',es:'Desarrollador y propietario del bot'},bio:{ar:'مطوّر بوتات واتساب. يعمل على جعل البوت أسرع وأذكى وأسهل للجميع، بالعربية والإسبانية.',es:'Desarrollador de bots de WhatsApp. Trabaja para que el bot sea más rápido, inteligente y fácil para todos, en árabe y español.'}},links:{},support:{}},CM=null,sec='all',cur='home',tab='over';
+function t(k){return (T[L]&&T[L][k])||k}
+function el(tag,at,kids){var e=document.createElement(tag);for(var k in at||{})e[k]=at[k];(kids||[]).forEach(function(c){e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+function clear(n){n.textContent=''}
+function icon(n){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i');s.setAttribute('viewBox','0 0 24 24');s.innerHTML=ICONS[n]||'';return s}
+function lt(o){return o?(o[L]||o.ar||''):''}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({'Content-Type':'application/json'},opt.headers||{});if(token)opt.headers.Authorization='Bearer '+token;return fetch(path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw Object.assign(new Error(j.error||'err'),{status:r.status});return j})})}
+function post(p,b){return api(p,{method:'POST',body:JSON.stringify(b)})}
+function note(id,txt,cls){var n=$(id);n.className='note '+(cls||'');n.textContent=txt}
+// ── التنقل بين الصفحات ──
+function routeFromHash(){return (location.hash.replace(/^#\/?/,'')||'home').replace(/[^a-z]/g,'')}
+function go(id){if(!$('page-'+id))id='home';cur=id;document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='page-'+id)});renderNav();document.body.classList.remove('open');window.scrollTo(0,0);document.title='YUTA BOT | '+t((PAGES.filter(function(p){return p[0]===id})[0]||PAGES[0])[2])}
+function renderNav(){var n=$('nav');clear(n);PAGES.forEach(function(p){var a=el('a',{href:'#/'+p[0],className:cur===p[0]?'on':''},[icon(p[1]),el('span',{},[t(p[2])])]);n.appendChild(a)})}
+window.addEventListener('hashchange',function(){go(routeFromHash())});
+// ── الرسم ──
+function renderStatic(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ document.querySelectorAll('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.l===L)});
+ document.querySelectorAll('[data-t]').forEach(function(n){n.textContent=t(n.getAttribute('data-t'))});document.querySelectorAll('[data-ph]').forEach(function(n){n.placeholder=t(n.getAttribute('data-ph'))});
+ $('tagline').textContent=lt(SITE.tagline)||t('a_lead');$('sideTag').textContent=t('side_tag');
+ var f=$('features');clear(f);t('feats').forEach(function(x){f.appendChild(el('div',{className:'tile hov c4'},[el('div',{className:'ico'},[x[0]]),el('h3',{},[x[1]]),el('p',{},[x[2]])]))});
+ [['demoAr','ar'],['demoEs','es']].forEach(function(p){var box=$(p[0]);clear(box);T[p[1]].demo.forEach(function(m,i){var d=el('div',{className:'bub '+m[0]},[m[1]]);d.style.animationDelay=(i*.35)+'s';box.appendChild(d)})});
+ var fl=$('faqList');clear(fl);t('faq').forEach(function(x){fl.appendChild(el('details',{},[el('summary',{},[x[0]]),el('p',{},[x[1]])]))});
+ var hw=$('how');clear(hw);t('how').forEach(function(x){hw.appendChild(el('li',{},[x]))});var pk=$('perks');clear(pk);t('perks').forEach(function(x){pk.appendChild(el('li',{},[x]))});renderCountries();
+ renderNav();renderCmds();renderDev();setOnline(lastOnline);$('foot').textContent=t('foot')+((SITE.developer&&SITE.developer.name)||'Riyad');
+ if(token&&!$('dash').classList.contains('hide'))loadDash()}
+function renderCmds(){var cats=$('cats'),box=$('cmds');clear(cats);clear(box);if(!CM)return;
+ var mk=function(id,label,n){var b=el('button',{className:'cat'+(sec===id?' on':'')},[el('span',{},[label]),el('span',{className:'n'},[String(n)])]);b.onclick=function(){sec=id;renderCmds()};cats.appendChild(b)};
+ mk('all','✨ '+t('all'),CM.total);CM.sections.forEach(function(s){mk(s.id,s.icon+' '+(t('sec')[s.id]||s.id),s.commands.length)});
+ var q=$('q').value.trim().toLowerCase().replace(/[\u064B-\u065F\u0640]/g,''),n=0;
+ CM.sections.forEach(function(s){if(sec!=='all'&&sec!==s.id)return;s.commands.forEach(function(c){
+  if(q&&c.ar.indexOf(q)<0&&(c.es||'').indexOf(q)<0)return;n++;
+  var main=L==='es'&&c.es?c.es:c.ar,alt=L==='es'?c.ar:(c.es||'');
+  var b=el('button',{className:'cmd',title:'.'+main},[el('b',{},['.'+main]),el('small',{},[alt?'.'+alt:' '])]);
+  b.onclick=function(){var txt='.'+main;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(function(){}).then(function(){b.classList.add('copied');var o=b.firstChild.textContent;b.firstChild.textContent=t('copied');setTimeout(function(){b.classList.remove('copied');b.firstChild.textContent=o},1100)})};
+  box.appendChild(b)})});
+ if(!n)box.appendChild(el('p',{style:'grid-column:1/-1;text-align:center;color:var(--muted)'},[t('none')]))}
+function safe(u){return /^https:\/\//i.test(u)?u:null}
+function lnk(href,em,label){return el('a',{className:'lnk',href:href,target:'_blank',rel:'noopener noreferrer'},[el('span',{className:'em'},[em]),el('span',{},[label]),el('i',{},[L==='ar'?'←':'→'])])}
+function renderDev(){var d=SITE.developer||{},c=$('devCard');clear(c);if(!d.name)return;
+ var acts=[];if(d.whatsapp)acts.push(el('a',{className:'btn',href:'https://wa.me/'+String(d.whatsapp).replace(/\D/g,''),target:'_blank',rel:'noopener noreferrer'},['💬 '+t('contact')]));
+ c.appendChild(el('img',{src:'assets/dev.jpg',alt:d.name,width:148,height:148}));
+ c.appendChild(el('div',{},[el('h3',{},[d.name]),el('div',{className:'role'},[(d.handle?d.handle+' · ':'')+lt(d.role)]),el('p',{},[lt(d.bio)]),el('div',{},acts)]));
+ var ch=$('chan');clear(ch);var Lk=SITE.links||{},map=[['channel','📢',t('ch')],['group','👥',t('gr')],['telegram','✈️',t('tg')],['instagram','📸',t('ig')],['youtube','▶️',t('yt')],['github','🐙',t('gh')]],any=false;
+ map.forEach(function(m){var u=safe(Lk[m[0]]);if(u){any=true;ch.appendChild(lnk(u,m[1],m[2]))}});
+ var sw=SITE.support&&SITE.support.whatsapp;if(sw){any=true;ch.appendChild(lnk('https://wa.me/'+String(sw).replace(/\D/g,''),'🛟',t('wa')))}
+ if(!any)ch.appendChild(el('p',{style:'color:var(--muted)'},[t('nolinks')]))}
+// ── أحداث ──
+document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){L=b.dataset.l;localStorage.setItem('lang',L);renderStatic()}});
+$('fab').onclick=function(){document.body.classList.toggle('open')};$('scrim').onclick=function(){document.body.classList.remove('open')};
+$('q').oninput=renderCmds;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.body.classList.remove('open')});
+// ── التنصيب: معالج من 3 خطوات مرتبط مباشرة بالبوت (/api/pair ثم /api/status) ──
+var COUNTRIES=[['20','EG','🇪🇬','مصر','Egipto'],['966','SA','🇸🇦','السعودية','Arabia Saudita'],['971','AE','🇦🇪','الإمارات','Emiratos Árabes'],['962','JO','🇯🇴','الأردن','Jordania'],['964','IQ','🇮🇶','العراق','Irak'],['963','SY','🇸🇾','سوريا','Siria'],['961','LB','🇱🇧','لبنان','Líbano'],['970','PS','🇵🇸','فلسطين','Palestina'],['965','KW','🇰🇼','الكويت','Kuwait'],['974','QA','🇶🇦','قطر','Catar'],['968','OM','🇴🇲','عُمان','Omán'],['973','BH','🇧🇭','البحرين','Baréin'],['967','YE','🇾🇪','اليمن','Yemen'],['249','SD','🇸🇩','السودان','Sudán'],['218','LY','🇱🇾','ليبيا','Libia'],['216','TN','🇹🇳','تونس','Túnez'],['213','DZ','🇩🇿','الجزائر','Argelia'],['212','MA','🇲🇦','المغرب','Marruecos'],['222','MR','🇲🇷','موريتانيا','Mauritania'],
+['34','ES','🇪🇸','إسبانيا','España'],['52','MX','🇲🇽','المكسيك','México'],['54','AR','🇦🇷','الأرجنتين','Argentina'],['57','CO','🇨🇴','كولومبيا','Colombia'],['56','CL','🇨🇱','تشيلي','Chile'],['51','PE','🇵🇪','بيرو','Perú'],['58','VE','🇻🇪','فنزويلا','Venezuela'],['593','EC','🇪🇨','الإكوادور','Ecuador'],['598','UY','🇺🇾','الأوروغواي','Uruguay'],['595','PY','🇵🇾','باراغواي','Paraguay'],['591','BO','🇧🇴','بوليفيا','Bolivia'],['502','GT','🇬🇹','غواتيمالا','Guatemala'],['503','SV','🇸🇻','السلفادور','El Salvador'],['504','HN','🇭🇳','هندوراس','Honduras'],['505','NI','🇳🇮','نيكاراغوا','Nicaragua'],['506','CR','🇨🇷','كوستاريكا','Costa Rica'],['507','PA','🇵🇦','بنما','Panamá'],['53','CU','🇨🇺','كوبا','Cuba'],['1','US','🇺🇸','أمريكا / كندا','EE. UU. / Canadá'],['','','🌐','دولة أخرى (اكتب الرقم كاملاً)','Otro país (número completo)']];
+function defaultCountry(){var m=/[-_]([A-Za-z]{2})$/.exec(navigator.language||'');if(m){var r=m[1].toUpperCase();for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i][1]===r)return COUNTRIES[i][0]}return L==='es'?'34':'20'}
+function renderCountries(){var s=$('cc'),keep=s.value||defaultCountry();clear(s);COUNTRIES.forEach(function(c){s.appendChild(el('option',{value:c[0]},[c[2]+' '+(L==='es'?c[4]:c[3])+(c[0]?'  +'+c[0]:'')]))});s.value=keep;showDial()}
+function showDial(){$('dial').textContent='+'+($('cc').value||'')}
+function fullNumber(){var c=$('cc').value,d=$('num').value.replace(/\D/g,'').replace(/^00/,'');if(!c)return d;d=d.replace(/^0+/,'');if(d.indexOf(c)===0&&d.length>=c.length+8)return d;return c+d}
+var tmr=null,poll=null,deadline=0,curNum='';
+function stopTimers(){clearInterval(tmr);clearInterval(poll)}
+function setStep(n,view){document.querySelectorAll('#stepper li').forEach(function(li){var s=+li.dataset.s;li.classList.toggle('done',s<n);li.classList.toggle('on',s===n)});['w1','w2','w3'].forEach(function(id){$(id).classList.toggle('hide',id!==view)})}
+function resetWizard(){stopTimers();setStep(1,'w1');$('pairMsg').classList.add('hide');$('retryBtn').classList.add('hide');$('pairBtn').disabled=false;$('pairBtn').textContent=t('i_btn')}
+function tick(){var s=Math.max(0,Math.round((deadline-Date.now())/1000));$('timer').textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);if(s===0){stopTimers();note('pairMsg',t('expired'),'bad');$('retryBtn').classList.remove('hide')}}
+function check(){api('/api/status?number='+encodeURIComponent(curNum)).then(function(s){if(s.state==='connected'){stopTimers();$('pairMsg').classList.add('hide');$('retryBtn').classList.add('hide');setStep(4,'w3')}else if(s.state==='expired'){stopTimers();note('pairMsg',t('expired'),'bad');$('retryBtn').classList.remove('hide')}}).catch(function(){})}
+$('cc').onchange=showDial;$('retryBtn').onclick=resetWizard;
+$('copyBtn').onclick=function(){var b=$('copyBtn'),c=$('pairCode').textContent;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).catch(function(){}).then(function(){b.textContent=t('code_copied');setTimeout(function(){b.textContent=t('code_copy')},1400)})};
+$('pairBtn').onclick=function(){var n=fullNumber();if(!/^\d{8,15}$/.test(n)){$('retryBtn').classList.add('hide');return note('pairMsg',t('e_bad'),'bad')}
+ $('pairBtn').disabled=true;$('pairBtn').textContent=t('i_wait_btn');$('pairMsg').classList.add('hide');
+ post('/api/pair',{number:n}).then(function(j){curNum=n;$('pairCode').textContent=j.code;deadline=Date.now()+(j.expiresIn||180)*1000;setStep(2,'w2');tick();stopTimers();tmr=setInterval(tick,1000);poll=setInterval(check,3000)})
+ .catch(function(e){var k=e.status===429?'e_rate':e.status===503?'e_busy':e.status===400?'e_bad':(e.status===500&&e.message==='config')?'e_cfg':(e.status===502||e.message==='Failed to fetch')?'e_net':'e_gen';
+  note('pairMsg',(e.status===400&&L==='ar'&&/[\u0600-\u06FF]/.test(e.message))?e.message:t(k),'bad')})
+ .then(function(){$('pairBtn').disabled=false;$('pairBtn').textContent=t('i_btn')})};
+// ── لوحة التحكم ──
+$('loginBtn').onclick=function(){$('loginBtn').disabled=true;post('/api/panel/login',{number:$('pnum').value,code:$('pcode').value}).then(function(j){token=j.token;sessionStorage.setItem('tok',token);loadDash()}).catch(function(e){note('loginMsg',e.status===429?t('rate'):e.status===401?t('bad_code'):t('net'),'bad')}).then(function(){$('loginBtn').disabled=false})};
+function sw(v,on){var i=el('input',{type:'checkbox',checked:!!v});i.onchange=function(){i.disabled=true;on(i.checked).catch(function(){i.checked=!i.checked}).then(function(){i.disabled=false})};return el('span',{className:'sw'},[i,el('i')])}
+function loadDash(){api('/api/panel/me').then(function(p){$('login').classList.add('hide');var d=$('dash');d.classList.remove('hide');clear(d);
+ var out=el('button',{className:'btn ghost'},[t('logout')]);out.onclick=function(){token='';sessionStorage.removeItem('tok');d.classList.add('hide');$('login').classList.remove('hide')};
+ d.appendChild(el('div',{className:'tile',style:'display:flex;gap:16px;align-items:center;flex-wrap:wrap'},[el('div',{className:'ico',style:'margin:0'},['👤']),el('div',{},[el('h3',{style:'margin:0'},[p.name||t('acct')]),el('p',{},['+'+p.number])]),el('div',{style:'margin-inline-start:auto'},[out])]));
+ var panes={},bar=el('div',{className:'tabs'});
+ [['over','tab_over'],['bot','tab_bot'],['groups','tab_groups']].forEach(function(x){var b=el('button',{className:tab===x[0]?'on':''},[t(x[1])]);b.onclick=function(){tab=x[0];Object.keys(panes).forEach(function(k){panes[k].classList.toggle('hide',k!==tab)});[].forEach.call(bar.children,function(c,i){c.classList.toggle('on',['over','bot','groups'][i]===tab)})};bar.appendChild(b);panes[x[0]]=el('div',{className:tab===x[0]?'':'hide'})});
+ d.appendChild(bar);['over','bot','groups'].forEach(function(k){d.appendChild(panes[k])});
+ var st=el('div',{className:'bento'});[[p.level,'s_level'],[p.diamonds,'s_dia'],[p.exp,'s_exp'],[p.groups.length,'s_groups']].forEach(function(x){st.appendChild(el('div',{className:'tile stat c3'},[el('b',{},[String(x[0])]),el('span',{},[t(x[1])])]))});panes.over.appendChild(st);
+ var bt=el('div',{className:'tile'});panes.bot.appendChild(bt);
+ if(!p.hasBot)bt.appendChild(el('p',{},[t('nobot')]));else{
+  var s=el('select',{},[el('option',{value:'ar'},['العربية']),el('option',{value:'es'},['Español'])]);s.value=p.bot.defaultLang;s.onchange=function(){post('/api/panel/bot',{key:'defaultLang',value:s.value})};
+  bt.appendChild(el('div',{className:'row'},[el('div',{},[t('defl'),el('small',{},[t('defl_note')])]),s]));
+  Object.keys(p.bot.settings).forEach(function(k){bt.appendChild(el('div',{className:'row'},[el('div',{},[t(k)]),sw(p.bot.settings[k],function(v){return post('/api/panel/bot',{key:k,value:v})})]))});
+  var stp=el('button',{className:'btn red',style:'margin-top:16px'},[t('stop')]);stp.onclick=function(){if(confirm(t('stopq')))api('/api/panel/stop',{method:'POST',body:'{}'}).then(function(){stp.textContent=t('stopped');stp.disabled=true})};bt.appendChild(stp)}
+ if(!p.groups.length)panes.groups.appendChild(el('div',{className:'tile'},[el('p',{},[t('nogroups')])]));
+ p.groups.forEach(function(g){var b=el('div',{className:'tile',style:'margin-bottom:12px'},[el('h3',{},[g.name+' ('+g.size+')'])]);Object.keys(g.settings).forEach(function(k){b.appendChild(el('div',{className:'row'},[el('div',{},[t(k)]),sw(g.settings[k],function(v){return post('/api/panel/group',{jid:g.jid,key:k,value:v})})]))});panes.groups.appendChild(b)})
+}).catch(function(e){if(e.status===401){token='';sessionStorage.removeItem('tok')}else note('loginMsg',t('net'),'bad')})}
+// ── بيانات حيّة ──
+var lastOnline=true;
+function setOnline(on){lastOnline=on;['dot','dot2'].forEach(function(i){$(i).classList.toggle('off',!on)});['onl','onl2'].forEach(function(i){$(i).textContent=t(on?'online':'offline')})}
+function stats(){api('/api/stats').then(function(j){$('st_bots').textContent=j.bots;$('st_bots_s').textContent=j.bots;setOnline(!!j.online)}).catch(function(){setOnline(false)})}
+setStep(1,'w1');renderStatic();go(routeFromHash());stats();setInterval(stats,30000);
+api('/api/site').then(function(s){SITE=s;renderStatic()}).catch(function(){});
+api('/api/commands').then(function(c){CM=c;$('st_cmds').textContent=c.total;renderCmds()}).catch(function(){});
+if(token)loadDash();
+})();
+</script>
+</body>
+</html>
